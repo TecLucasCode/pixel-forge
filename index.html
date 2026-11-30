@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111c">
+<title>Pixel Forge — Estúdio de Pixel Art</title>
+<style>
+:root{--bg:#10111c;--panel:#191b2b;--panel2:#202338;--line:#30334b;--text:#f4f2ff;--muted:#a6a8c2;--purple:#9b83ff;--cyan:#70e3d1;--pink:#ff83bc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#30265a 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,textarea,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;position:sticky;top:0;background:#10111ceF;backdrop-filter:blur(16px);z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.5px}.logo{width:35px;height:35px;border-radius:10px;background:linear-gradient(135deg,var(--purple),#5942b8);display:grid;place-items:center;box-shadow:0 6px 22px #8c70ff55}.logo span{font-size:20px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;font-weight:700;margin-top:2px}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:13px}.navlinks a{color:inherit;text-decoration:none}.navlinks a:hover{color:white}.pill{border:1px solid #8e7aff66;color:#c9bdff;background:#8e7aff18;padding:8px 13px;border-radius:30px;font-size:12px}
+.hero{padding:70px 0 42px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff20;background:#ffffff08;padding:8px 13px;border-radius:30px;color:#c9c2ed;font-size:12px}.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-3px;margin:22px 0 16px}h1 em{font-style:normal;background:linear-gradient(90deg,#b6a4ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.7}
+.studio{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin:30px auto 65px}.panel{background:linear-gradient(180deg,#1b1d30,#171928);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 60px #0003}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panelhead h2{font-size:16px;margin:0}.step{font-size:11px;color:var(--muted);background:#ffffff0b;padding:6px 9px;border-radius:20px}
+label{display:block;font-size:12px;color:#d6d4e8;font-weight:700;margin:17px 0 9px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mode{border:1px solid var(--line);background:#ffffff05;color:var(--muted);border-radius:11px;padding:12px 7px;text-align:center;font-size:12px}.mode b{display:block;font-size:19px;margin-bottom:5px}.mode.active{border-color:var(--purple);background:#9b83ff18;color:white;box-shadow:inset 0 0 0 1px #9b83ff22}
+textarea{width:100%;min-height:126px;resize:vertical;background:#111321;border:1px solid var(--line);border-radius:12px;padding:14px;color:white;outline:none;line-height:1.55;font-size:13px}textarea:focus,select:focus{border-color:var(--purple)}textarea::placeholder{color:#777b98}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}select{width:100%;background:#111321;border:1px solid var(--line);border-radius:10px;padding:11px;color:#e9e7fa;font-size:12px;outline:none}
+.generate{width:100%;border:0;border-radius:12px;padding:14px;margin-top:20px;color:#151222;font-weight:900;background:linear-gradient(100deg,#b7a5ff,#8d77f5 55%,#70e3d1);box-shadow:0 8px 25px #8d77f533}.generate:hover{filter:brightness(1.08);transform:translateY(-1px)}.fine{font-size:10px;color:#8588a5;text-align:center;margin:11px 0 0}
+.preview{min-height:100%;display:flex;flex-direction:column}.previewbox{flex:1;min-height:320px;border:1px dashed #4a4d6b;border-radius:14px;background-color:#171a2a;background-image:linear-gradient(45deg,#ffffff08 25%,transparent 25%),linear-gradient(-45deg,#ffffff08 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ffffff08 75%),linear-gradient(-45deg,transparent 75%,#ffffff08 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;display:grid;place-items:center;position:relative;overflow:hidden}.placeholder{text-align:center;padding:25px;color:#a5a7c1}.placeholder .pixel{font-size:55px;filter:drop-shadow(0 8px 18px #8e7aff55)}.placeholder strong{display:block;color:#e8e5fa;margin:12px 0 6px}.placeholder small{font-size:11px;line-height:1.5}.previewstatus{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:var(--muted);font-size:11px}.tag{padding:5px 8px;border-radius:7px;background:#ffffff0b}
+.previewmsg{display:none;margin-top:12px;padding:11px;border-radius:10px;background:#9b83ff14;border:1px solid #9b83ff44;color:#d8d0ff;font-size:12px;line-height:1.5}
+.sectiontitle{text-align:center;margin:0 0 25px}.sectiontitle h2{font-size:25px;margin:0 0 8px}.sectiontitle p{color:var(--muted);font-size:13px;margin:0}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:70px}.feature{padding:18px;border:1px solid var(--line);border-radius:14px;background:#ffffff05}.feature .ico{font-size:23px}.feature h3{font-size:14px;margin:12px 0 7px}.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#8588a5;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.navlinks{display:none}.hero{padding:48px 0 25px}.studio{grid-template-columns:1fr;margin-top:20px}.panel{padding:17px}.previewbox{min-height:260px}.features{grid-template-columns:1fr 1fr}h1{letter-spacing:-2px}.wrap{padding:0 15px}}
+@media(max-width:390px){.fields{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.mode{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><div class="logo"><span>▦</span></div><div>PIXEL FORGE<small>AI PIXEL ART STUDIO</small></div></div>
+  <nav class="navlinks"><a href="#studio">Estúdio</a><a href="#recursos">Recursos</a><a href="#sobre">Sobre</a></nav>
+  <div class="pill">✦ Em desenvolvimento</div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="eyebrow"><span class="dot"></span> SEU ESTÚDIO DE PIXEL ART COM IA</div>
+  <h1>Transforme ideias em<br><em>mundos pixelados.</em></h1>
+  <p>Crie personagens, itens e animações para seus jogos 2D. Descreva sua ideia, escolha o estilo e prepare seus próximos assets.</p>
+</section>
+<section class="studio" id="studio">
+  <div class="panel">
+    <div class="panelhead"><h2>✦ Criar novo asset</h2><span class="step">01 / CONFIGURAR</span></div>
+    <label>O que você quer criar?</label>
+    <div class="modes">
+      <button class="mode active" data-mode="personagem"><b>🧙</b>Personagem</button>
+      <button class="mode" data-mode="item"><b>⚔️</b>Item</button>
+      <button class="mode" data-mode="cenario"><b>🌲</b>Cenário</button>
+    </div>
+    <label for="prompt">Descreva sua criação</label>
+    <textarea id="prompt" placeholder="Ex.: Um cavaleiro humano iniciante, armadura de aço prateado, capa azul-escura, espada e escudo..."></textarea>
+    <div class="fields">
+      <div><label for="style">Estilo visual</label><select id="style"><option>Pixel art 16-bit</option><option selected>Pixel art 32-bit detalhada</option><option>Pixel art retrô 8-bit</option><option>Pixel art estilo GBA</option></select></div>
+      <div><label for="view">Perspectiva</label><select id="view"><option>Frontal</option><option selected>3/4 (RPG)</option><option>Visão lateral</option><option>Top-down</option></select></div>
+      <div><label for="size">Tamanho-base</label><select id="size"><option>32 × 32</option><option selected>64 × 64</option><option>96 × 96</option><option>128 × 128</option></select></div>
+      <div><label for="output">Formato de saída</label><select id="output"><option>Imagem PNG</option><option>Spritesheet</option><option>Conceito de personagem</option></select></div>
+    </div>
+    <button class="generate" id="generate">✦ Preparar minha criação</button>
+    <p class="fine">Protótipo de interface · A geração por IA será conectada em uma próxima etapa.</p>
+  </div>
+  <div class="panel preview">
+    <div class="panelhead"><h2>Pré-visualização</h2><span class="step">02 / RESULTADO</span></div>
+    <div class="previewbox"><div class="placeholder"><div class="pixel">▧</div><strong>Sua próxima criação começa aqui</strong><small>Configure seu asset ao lado.<br>O resultado aparecerá nesta área quando a IA estiver conectada.</small></div></div>
+    <div class="previewstatus"><span>▦ Fundo quadriculado = transparência</span><span class="tag">PNG / Sprite</span></div>
+    <div class="previewmsg" id="previewmsg" role="status"></div>
+  </div>
+</section>
+<section id="recursos">
+  <div class="sectiontitle"><h2>Feito para quem cria jogos</h2><p>Ferramentas pensadas para acompanhar seu processo criativo.</p></div>
+  <div class="features">
+    <article class="feature"><div class="ico">🧑‍🚀</div><h3>Personagens</h3><p>Crie heróis, NPCs, monstros e criaturas para seu universo.</p></article>
+    <article class="feature"><div class="ico">🎞️</div><h3>Animações</h3><p>Prepare sequências de idle, caminhada, ataque e muito mais.</p></article>
+    <article class="feature"><div class="ico">🧰</div><h3>Assets de jogo</h3><p>Gere itens, armas, ícones, cenários e peças de tileset.</p></article>
+    <article class="feature"><div class="ico">📦</div><h3>Exportação</h3><p>Organize arquivos para usar em engines como Godot e Unity.</p></article>
+  </div>
+</section>
+</main>
+<footer id="sobre"><div class="wrap foot"><span>© 2026 PIXEL FORGE · Conceito inicial</span><span>Crie. Anime. Construa mundos.</span></div></footer>
+<script>
+let selectedMode='personagem';
+const examples={
+ personagem:'Ex.: Um cavaleiro humano iniciante, armadura de aço prateado, capa azul-escura, espada e escudo...',
+ item:'Ex.: Uma espada medieval lendária, lâmina azul brilhante, empunhadura de couro...',
+ cenario:'Ex.: Uma floresta medieval misteriosa, árvores antigas, caminho de terra e pequenas flores...'
+};
+document.querySelectorAll('.mode').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active'); selectedMode=btn.dataset.mode;
+ document.getElementById('prompt').placeholder=examples[selectedMode];
+}));
+document.getElementById('generate').addEventListener('click',()=>{
+ const p=document.getElementById('prompt').value.trim();
+ const msg=document.getElementById('previewmsg');
+ if(!p){msg.style.display='block';msg.textContent='Escreva uma descrição para preparar seu asset.';document.getElementById('prompt').focus();return;}
+ const details={tipo:selectedMode,estilo:document.getElementById('style').value,perspectiva:document.getElementById('view').value,tamanho:document.getElementById('size').value,saida:document.getElementById('output').value};
+ msg.style.display='block';
+ msg.innerHTML='<strong>Configuração preparada!</strong><br>Tipo: '+details.tipo+' · '+details.estilo+' · '+details.tamanho+'<br><br>Descrição salva nesta sessão. A próxima etapa é conectar um serviço de geração de imagens para produzir o arquivo real.';
+});
+</script>
+</body></html>
